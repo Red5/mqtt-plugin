@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:lang="http://www.springframework.org/schema/lang"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.1.xsd
+                           http://www.springframework.org/schema/lang http://www.springframework.org/schema/lang/spring-lang-3.1.xsd">
+
+	<bean id="mqttTransport" class="org.red5.server.mqtt.net.MQTTTransport">
+	    <property name="port" value="1883"/>
+	</bean>
+	
+	<!-- 
+    <bean id="mqttTransportSecure" class="org.red5.server.mqtt.net.MQTTTransport">
+        <property name="secureConfig">
+            <bean id="mqttSecureConfig" class="org.red5.server.mqtt.SecureMQTTConfiguration">
+                <property name="keystoreType" value="JKS"/>
+                <property name="keystoreFile" value="conf/keystore"/>
+                <property name="keystorePassword" value="password"/>
+                <property name="truststoreFile" value="conf/truststore"/>
+                <property name="truststorePassword" value="password"/>
+            </bean>
+        </property>
+        <property name="addresses">
+            <list>
+                <value>192.168.1.174:8883</value>
+            </list>
+        </property>
+    </bean>	
+	 -->
+	 
+	 
+    <bean id="mqttBroker" class="org.red5.server.mqtt.MQTTBroker" depends-on="mqttTransport">
+        <property name="dbStorePath" value="/opt/red5/mqtt_store.mapdb"/>
+        <property name="passwdFileName" value=""/>
+        <!-- Optional enhanced auth example -->
+        <!--
+        <property name="authenticator">
+            <bean class="org.red5.server.mqtt.auth.BasicEnhancedAuthenticator">
+                <property name="username" value="mqtt-user"/>
+                <property name="password" value="mqtt-pass"/>
+                <property name="authMethod" value="basic"/>
+            </bean>
+        </property>
+        -->
+        <!-- Optional MQTT 5.0 options -->
+        <!--
+        <property name="supportedProtocolVersions">
+            <list>
+                <value>3.1.1</value>
+                <value>5.0</value>
+            </list>
+        </property>
+        <property name="topicAliasMaximum" value="0"/>
+        <property name="sessionExpiryIntervalDefault" value="0"/>
+        <property name="messageExpiryIntervalDefault" value="0"/>
+        <property name="receiveMaximumDefault" value="-1"/>
+        <property name="maximumPacketSize" value="268435455"/>
+        <property name="maximumQoS" value="2"/>
+        <property name="retainAvailable" value="true"/>
+        <property name="wildcardSubscriptionAvailable" value="true"/>
+        <property name="subscriptionIdentifierAvailable" value="true"/>
+        <property name="sharedSubscriptionAvailable" value="false"/>
+        <property name="serverKeepAlive" value="-1"/>
+        -->
+    </bean>
+	 
+</beans>
