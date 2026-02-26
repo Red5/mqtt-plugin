@@ -109,22 +109,6 @@ Broker node:
 </bean>
 ```
 
-## Test Client
-
-I've provided a [Paho test client here](releases/mqtt-client.tar.gz) for getting up-to-speed quicker (legacy).
-
-To start the client:
-
-```sh
-java -jar org.eclipse.paho.mqtt.utility-1.0.2.jar
-```
-
-To enable the debug logs:
-
-```sh
-java -Djava.util.logging.config.file=./jsr47min.properties -jar org.eclipse.paho.mqtt.utility-1.0.2.jar
-```
-
 ## References
 
 [Paho](https://eclipse.dev/paho/clients/java/)
